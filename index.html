@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafizone Service | Your Service Marketplace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f8fc;color:#17233b}
+header{background:#101d35;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#e8b94f}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{padding:85px 8%;background:linear-gradient(120deg,#101d35,#263f65);color:white}
+.hero h1{font-size:42px;max-width:650px;margin-bottom:18px}
+.hero p{font-size:17px;line-height:1.7;max-width:550px;color:#d8dfeb}
+.btn{display:inline-block;background:#e8b94f;color:#101d35;padding:14px 25px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:25px}
+section{padding:55px 8%}
+h2{text-align:center;margin-bottom:30px;font-size:29px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:white;padding:27px;border-radius:12px;box-shadow:0 4px 18px #15233b12}
+.card h3{margin:12px 0;color:#152b4d}
+.card p{color:#68758a;line-height:1.6}
+.card button{margin-top:18px;padding:10px 17px;background:#152b4d;color:white;border:0;border-radius:5px;cursor:pointer}
+#order{background:#eaf0f8}
+form{max-width:550px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,textarea{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #ccd3df;border-radius:6px}
+form button{width:100%;padding:14px;background:#152b4d;color:white;border:0;border-radius:6px;font-weight:bold}
+footer{text-align:center;background:#101d35;color:white;padding:25px}
+@media(max-width:600px){header{flex-direction:column;gap:15px}nav a{margin:0 7px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">HAFIZONE SERVICE</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#order">Order Now</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Your Trusted Online Services Marketplace</h1>
+<p>Find professional services, place your order and connect with the right service providers. Quality, convenience and reliability in one place.</p>
+<a href="#services" class="btn">Explore Services</a>
+</div>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="card">
+<h3>🎨 Graphic Design</h3>
+<p>Logos, posters, invitations and business designs.</p>
+<button onclick="choose('Graphic Design')">Order Service</button>
+</div>
+<div class="card">
+<h3>📄 CV & Documents</h3>
+<p>CV writing, cover letters and document formatting.</p>
+<button onclick="choose('CV & Documents')">Order Service</button>
+</div>
+<div class="card">
+<h3>📸 Photography</h3>
+<p>Photography for events, portraits and special occasions.</p>
+<button onclick="choose('Photography')">Order Service</button>
+</div>
+<div class="card">
+<h3>💻 IT Services</h3>
+<p>Computer support, website design and digital solutions.</p>
+<button onclick="choose('IT Services')">Order Service</button>
+</div>
+</div>
+</section>
+
+<section id="order">
+<h2>Place Your Order</h2>
+<form id="orderForm">
+<label>Full Name</label>
+<input id="name" required placeholder="Enter your full name">
+<label>Phone Number</label>
+<input id="phone" required placeholder="Enter your phone number">
+<label>Select Service</label>
+<select id="service" required>
+<option value="">Choose a service</option>
+<option>Graphic Design</option>
+<option>CV & Documents</option>
+<option>Photography</option>
+<option>IT Services</option>
+</select>
+<label>Describe What You Need</label>
+<textarea id="details" rows="4" placeholder="Write your requirements"></textarea>
+<button type="submit">Submit Order</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 Hafizone Service. All Rights Reserved.</p>
+<p>Your Service, Our Commitment.</p>
+</footer>
+
+<script>
+function choose(service){
+document.getElementById('service').value=service;
+document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('orderForm').addEventListener('submit',function(e){
+e.preventDefault();
+alert('Thank you! Your order form is ready. Order submission will be activated when we connect the database.');
+});
+</script>
+</body>
+</html>
